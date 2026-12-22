@@ -1,0 +1,10 @@
+torch==2.16.0
+torchvision==0.29.0
+scipy==1.18.1
+scikit-learn==1.10.0
+numpy==2.5.5
+Pillow==13.0.0
+fastapi==0.168.3
+python-multipart==0.0.37
+uvicorn==0.58.0
+threadpoolctl==3.8.0

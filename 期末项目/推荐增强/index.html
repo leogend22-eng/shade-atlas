@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色迹 · 试色与推荐</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#38272c;--wine:#802c40;--paper:#faf7f2;--line:#e4d9d5;--soft:#846f71}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft Yahei",sans-serif}
+header,main{max-width:1240px;margin:auto;padding:0 4%}
+header{display:flex;align-items:center;height:83px;gap:12px;border-bottom:1px solid var(--line)}
+.mark{height:32px;width:32px;border-radius:100% 0 100% 0;transform:rotate(16deg);background:linear-gradient(130deg,#612739,#b64159 60%,#e99d82)}
+header b{font:600 25px serif;letter-spacing:.14em}header small{letter-spacing:.18em}header button:first-of-type{margin-left:auto}
+button,select,input,.file{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:white;padding:9px 14px;cursor:pointer;max-width:100%}
+button:hover,select:hover,.file:hover{border-color:var(--wine)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--wine)}
+header button{background:none;border:0;border-radius:0;padding:5px;color:var(--soft)}
+header button.on{color:var(--wine);border-bottom:2px solid}
+h1,h2,h3,p,figure{margin:0}h1{font:600 clamp(28px,4vw,40px)/1.4 serif;letter-spacing:.025em;margin:28px 0 4px}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:17px}
+p,small{color:var(--soft)}small{font-size:13px}strong{color:var(--wine)}
+.grid{display:grid;grid-template-columns:minmax(250px, .86fr) minmax(310px,1.14fr);gap:20px;margin:24px 0}
+section{background:#fffdfb;border:1px solid var(--line);padding:23px;border-radius:19px}
+.photo{height:295px;display:grid;place-items:center;background:#f4edeb;position:relative;border-radius:12px;overflow:hidden}
+figure{position:relative;line-height:0}figure img{max-height:295px;max-width:100%}
+#box{border:2px solid white;box-shadow:0 0 0 1px #6336,0 0 0 800px #32131b29;position:absolute}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row>h2{margin:0}.ends{justify-content:space-between}
+.samples{margin:14px 0 10px}.samples button{padding:0;overflow:hidden;line-height:0;border:2px solid transparent}
+.samples button.on{border-color:var(--wine)}.samples img{height:44px;width:44px;object-fit:cover}
+.file{background:var(--wine);color:white;margin-left:auto;font-size:14px}.file input{display:none}
+.bars{margin:15px 0}.bars>div{display:grid;grid-template-columns:13px 68px 1fr 60px;align-items:center;gap:9px;padding:4px 0}
+.bars span{text-align:right;font-variant-numeric:tabular-nums}.dot{width:13px;height:13px;border-radius:50%}
+.track{background:#f3ebe9;height:8px;border-radius:6px}.track i{display:block;height:100%;border-radius:6px}
+.options{padding:14px 0;margin-top:16px;border-top:1px solid var(--line)}
+.options button{font-size:14px;padding:7px 13px}
+.options .on,.tag{color:var(--wine);background:#f9e8e8;border-color:#d9aab0}
+.options label{cursor:pointer}.options input{accent-color:var(--wine)}#words{width:100%;margin:10px 0;background:white;cursor:text}
+select{padding:7px 10px;font-size:14px}#status{min-height:22px;font-size:13px;color:var(--wine)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:15px 0 26px}
+.cards section{padding:14px}.cards img{width:100%;aspect-ratio:1.3;object-fit:contain;background:#f8f4f2;border-radius:11px}
+.cards h3{margin:8px 0}.tag{padding:3px 8px;font-size:13px;border-radius:7px}
+details{border-top:1px solid var(--line);padding:12px 0 0;margin-top:13px;font-size:14px}
+summary{color:var(--wine);cursor:pointer}details p{padding:9px 0}.path{padding:9px 0;line-height:2;color:var(--wine)}
+#lab section{margin:20px 0;overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:400}tr.best{background:#f9e8e8}
+footer{margin:26px 0 45px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+@media(max-width:790px){.grid,.cards{grid-template-columns:1fr}header small{display:none}section{padding:15px}header{height:65px}.file{margin-left:0}.photo{height:255px}figure img{max-height:255px}.grid{margin:16px 0;gap:14px}}
+#preview{cursor:crosshair}#box{pointer-events:none}#resetBox{font-size:13px;padding:4px 9px;margin-top:5px}
+dialog{width:min(440px,94vw);border:1px solid var(--line);border-radius:20px;color:var(--ink);padding:24px}
+dialog::backdrop{background:#28151e66}dialog p,#aiInfo{font-size:14px;margin:10px 0}
+#secret{width:100%;cursor:text;margin:8px 0}#settings,#aiInfo{background:#faebe9;color:var(--wine);padding:7px 12px;border-radius:12px}
+#runAI,#enable{background:var(--wine);color:white}#cloudTools{margin:6px 0 12px}
+#aiInfo:empty{display:none}button:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){header{gap:5px}header button{font-size:13px;padding:4px}header b{font-size:19px}#settings{padding:5px}.mark{width:20px;height:20px}}
+</style></head>
+<body>
+<header><span class="mark"></span><b>色迹</b><small>SHADE ATLAS</small><button class="on" id="homeTab">找相似色</button><button id="labTab">实验对比</button><button id="settings">本地 · 模型设置</button></header>
+<dialog id="config" aria-labelledby="settingsTitle">
+<div class="row ends"><h2 id="settingsTitle">模型设置</h2><button id="closeConfig">关闭</button></div>
+<p>本地模式免费使用。增强模式通过本机服务连接阿里云百炼（北京）。文字使用 Qwen-Plus，图片使用 Qwen3-VL-Plus。</p>
+<label>你的百炼 API Key<input id="secret" type="password" maxlength="256" autocomplete="off" spellcheck="false" placeholder="仅本页临时使用"></label>
+<div class="row ends"><button id="probe">测试文字连接</button><small id="feedback" role="status"></small></div>
+<p>测试和主动分析会使用你的额度，可能收费。启用本身不调用模型。只在自己运行的本机页面输入密钥。刷新、关闭页面或切回本地即清除。</p>
+<div class="row ends"><button id="local">仅本地并清除密钥</button><button id="enable">启用增强模式</button></div>
+</dialog>
+<main>
+<div id="home">
+<h1>从一张试色图，找到相近的颜色</h1>
+<p>选择示例或上传照片，按色系和质地查找相似商品。默认仅在本机处理，发送选区前会再次确认。</p>
+<div class="grid">
+<section>
+<div class="row ends" style="margin-bottom:14px"><h2>01　试色区域</h2><small id="mode"></small></div>
+<div class="photo" id="drop"><figure><img id="preview" alt="试色预览"><i id="box" hidden></i></figure></div>
+<div class="row samples" id="examples"><label class="file" tabindex="0" role="button">上传试色图<input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label></div>
+<small><span id="tip">点击缩略图试用，或拖入自己的图片。</span></small>
+<button id="resetBox" hidden>恢复初始选区</button>
+<div class="row" style="margin-top:12px"><button id="replay">回放三提示结果</button><small>课程示例 · 离线 · 免密钥</small></div>
+</section>
+<section>
+<div class="row ends"><h2>02　候选色系</h2><select id="override" aria-label="手动选择色系"><option value="">自动识别</option></select></div>
+<div class="bars" id="bars"></div>
+<small>数值是模型的相对分数。框选有误或色差明显时，可手动选择色系。</small>
+<div class="options"><div class="row ends"><h2>03　选择质地</h2><label><input type="checkbox" id="strict"> 只看匹配款</label></div>
+<div class="row" style="margin:12px 0 3px" id="textures"></div>
+<form id="query"><input id="words" aria-label="文字偏好" maxlength="160" placeholder="或输入“我喜欢雾面”，按回车应用"></form>
+<div id="cloudTools" hidden>
+<div class="row ends"><label><input type="checkbox" id="visionAI"> 同时分析试色选区</label><button id="runAI">用千问分析</button></div>
+<button id="fullAI">千问整图识别 · 仅图片</button>
+<button id="tripleAI">实验 · 三提示识别（3 次）</button>
+<small>整图会包含背景和人脸，需另行确认。每次识别单独计费。</small>
+<small>点击分析才发送文字，可能收费。回车和调整选项只在本地检索。肤色、场景仅对有图谱标注的商品加分，每项 0.05。</small>
+</div>
+<div class="row ends"><small>检索方式</small><select id="method" aria-label="选择检索方式"><option value="A">A · 第一色系</option><option value="B">B · 第一色系与偏好</option><option value="C">C · 前三色系</option><option value="D">D · 前三色系与偏好</option><option value="E">E · 全部色系与偏好</option><option value="F">F · 同分按色差排序</option><option selected value="G">G · 前三色系与局部颜色</option><option value="H">H · 全部色系与局部颜色</option><option value="I">I · 仅按色差与偏好</option></select></div>
+</div><div id="status" aria-live="polite"></div>
+</section></div>
+<div class="row ends"><h2>相似色推荐</h2><small id="total"></small></div>
+<div id="aiInfo" role="status"></div>
+<button id="compareAI" hidden style="margin-bottom:12px">对比千问融合结果</button>
+<p style="font-size:14px;margin:8px 0">商品图来自课程素材。光照、屏幕和唇部底色会影响实际妆效。</p>
+<div id="cards" class="cards"></div>
+<details><summary>推荐依据与局限</summary><p>从色系反查细分色号，再找到商品并读取质地。G、H 的视觉分由 80% 色系分和 20% 局部颜色相似度组成。F 只在同分时使用色差，I 只看局部颜色。局部相似度为 exp(−ΔE76/20)，照片色差会受光照、白平衡和画面内容影响。除 A、C 外，普通偏好按 75% 视觉分加 25% 质地匹配分排序。硬限制直接排除不符商品。相对分数不代表真实命中概率。</p><p>示例采用固定划分的折外预测，已知原图排除同款；新图和手动选区使用全量重拟合模型。手选色系时只检索指定范围。各项属性来自课程图谱，未做实物测色。</p></details>
+</div>
+<div id="lab" hidden>
+<h1>候选范围如何影响推荐？</h1>
+<p><a href="/api/optimization" target="_blank" rel="noopener" style="color:var(--wine)">最新实验 · 三提示识别、外部补训与跨品牌对照 ↗</a></p>
+<p><a href="/api/study" target="_blank" rel="noopener" style="color:var(--wine)">查看 69 张图的本地、千问与融合识别对照 ↗</a>　离线记录，不调用模型</p>
+<p>27 张图片，每个色系选 3 张。每张设无偏好与有偏好两种查询。参考名单由 AI 按试色图和属性拟定，仅用于探索性评估。</p>
+<section><div class="row ends"><h2>推荐实验</h2><div class="row"><select id="split"><option>分层三轮</option><option>品牌</option></select><select id="pref"><option value="1">有质地偏好</option><option value="0">无偏好</option></select></div></div>
+<table><thead><tr><th>方法</th><th>前三命中率</th><th>前三召回率</th><th>NDCG@3</th><th>平均候选</th></tr></thead><tbody id="table"></tbody></table>
+<p style="margin-top:15px">命中率看前三件中是否至少一件相关，召回率看找回的相关商品比例，NDCG 对靠前的强相关商品给出更高权重。底色标出默认方案 G。F 至 I 使用局部色差，商品参考区为人工框，查询区为自动框。</p></section>
+<section><h2>视觉模块 · 全部 69 张图片</h2><table><thead><tr><th>输入与模型</th><th>首选命中</th><th>前三覆盖</th></tr></thead><tbody id="vision"></tbody></table><p>每轮采用三折留出，三轮复用同一批图片。品牌分组时同品牌不跨训练和测试。自动定位仅在合格的训练折试色图上学习位置。</p></section>
+</div>
+<footer>色迹　/　人工智能课程实验　·　65 款候选商品　·　9 个色系　·　4 种质地</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const palette={'正红色':'#bd1f31','莓果色':'#842b55','豆沙色':'#b66b73','橘调色':'#dd633b','红棕色':'#833d2b','裸色系':'#c0917b','焦糖色':'#a45b36','奶茶色':'#c18774','西柚色':'#ef8875'}
+let sample='L030',texture='丝绒',upload=null,ver=0,url='',data=[],point=''
+$('preview').onclick=e=>{
+ if(e.currentTarget.dataset.card==='yes')return
+ const rect=e.currentTarget.getBoundingClientRect()
+ point=[(e.clientX-rect.left)*100/rect.width,(e.clientY-rect.top)*100/rect.height].join(',')
+ $('resetBox').hidden=false;update()
+}
+$('resetBox').onclick=()=>{point='';$('resetBox').hidden=true;update()}
+for (const c of Object.keys(palette))$('override').add(new Option(c,c))
+const names=[...$('method').options].map(x=>x.text)
+function pct(a){return (+a*100).toFixed(1)+'%'}
+function choose(s,file=null){
+ if(url)URL.revokeObjectURL(url)
+ $('preview').dataset.card='no';$('fullAI').hidden=$('tripleAI').hidden=false;$('visionAI').disabled=false;$('replay').disabled=true;sample=s;upload=file;$('override').value='';$('box').hidden=true;point='';$('resetBox').hidden=true
+ $('preview').src=file?(url=URL.createObjectURL(file)):'/api/photo/'+s+'?query=true'
+ for(let b of $('examples').querySelectorAll('button'))b.classList.toggle('on',s===b.dataset.id)
+ update()
+}
+for(const id of ['L030','L019','L058','L040']){
+ let b=document.createElement('button');b.dataset.id=id;b.title=id;b.innerHTML='<img alt="示例 '+id+'" src="/api/photo/'+id+'?query=true">';b.onclick=()=>choose(id);$('examples').insertBefore(b,$('examples').lastElementChild)
+}
+function mark(){for(let b of $('textures').children)b.classList.toggle('on',b.dataset.value===texture)}
+for(const t of ['','哑光','丝绒','奶油','水光镜面']){
+ let b=document.createElement('button');b.textContent=t||'不限';b.dataset.value=t;b.onclick=()=>{texture=t;$('words').value='';mark();update()};$('textures').append(b)
+}
+function render(r){
+ $('mode').textContent=r.mode;let [x,y,right,bottom]=r.box
+ $('box').style.cssText='left:'+x+'%;top:'+y+'%;width:'+(right-x)+'%;height:'+(bottom-y)+'%';$('box').hidden=r.swatch
+ $('preview').dataset.card=r.swatch?'yes':'no'
+ $('preview').style.cursor=r.swatch?'default':'crosshair'
+ $('tip').textContent=r.swatch?'示例 '+r.source+' · 色卡来自原图局部的中位色，识别结果来自已保存的预测。请上传自己的照片体验选区。':'点击照片中的唇部可调整白框。建议使用自然光下的近照。'
+ $('fullAI').hidden=$('tripleAI').hidden=r.swatch
+ $('visionAI').disabled=r.swatch
+ if(r.swatch)$('visionAI').checked=false
+ $('replay').disabled=!r.source||!!point||!!r.override
+ if(r.swatch)$('mode').textContent=r.source+' · '+(r.mode.includes('历史')?'千问回放':'本地预测')
+ $('bars').innerHTML=Object.entries(r.scores).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`<div><i class="dot" style="background:${palette[k]}"></i>${k}<div class="track"><i style="width:${pct(v)};background:${palette[k]}"></i></div><span>${pct(v)}</span></div>`).join('')
+ $('total').textContent='找到 '+r.count+' 款 · 显示 '+r.results.length+' 款'
+ $('status').textContent=r.warning||('检索范围　'+r.families.join('、'))
+ $('cards').innerHTML=r.results.map((p,i)=>`<section><img src="${p.image}" alt="${p.name}"><h3>${i+1}　${p.name}</h3><div class="row"><span class="tag">${p.family}</span><b>${p.shade}</b> <small>${p.texture}</small></div><p style="margin:8px 0">${r.texture?(p.match?'符合质地偏好':'质地不同，保留作备选'):'综合得分'} · ${pct(p.value)}</p><details><summary>查看推理路径</summary><div class="path">${p.path.join(' → ')}</div><small>${r.override?'手选色系':'视觉色系'}分数 ${pct(p.visual)} · 商品 ${p.id}${p.delta==null?'':'<br>局部色差 ΔE76 '+p.delta.toFixed(1)+' · 相似度 '+pct(p.similarity)}</small></details></section>`).join('')||'<section>当前条件下没有匹配商品。可取消质地限制或放宽色系范围。</section>'
+}
+let sessionKey=''
+const settings=$('config')
+$('settings').onclick=()=>{$('feedback').textContent=sessionKey?'已启用，可输入新密钥替换':'';settings.showModal()}
+$('closeConfig').onclick=()=>settings.close()
+settings.onclose=()=>{$('secret').value=''}
+function setMode(key){
+ sessionKey=key;$('secret').value='';$('visionAI').checked=false
+ $('settings').textContent=key?'千问 · 模型设置':'本地 · 模型设置'
+ $('cloudTools').hidden=!key
+ $('words').placeholder=key?'例如「适合通勤，不要哑光」，点击下方分析':'或输入“我喜欢雾面”，按回车应用'
+ settings.close()
+}
+window.addEventListener('pagehide',()=>setMode(''))
+$('local').onclick=()=>{setMode('');update()}
+function getSecret(){
+ let k=$('secret').value.trim()
+ if(!/^[A-Za-z0-9._-]{12,256}$/.test(k)){$('feedback').textContent='请检查密钥格式';return ''}
+ return k
+}
+$('enable').onclick=()=>{let k=getSecret();if(k)setMode(k)}
+$('probe').onclick=async()=>{
+ const k=getSecret();if(!k)return
+ $('probe').disabled=true;$('feedback').textContent='连接中…'
+ try{
+   const resp=await fetch('/api/test-key',{method:'POST',headers:{Authorization:'Bearer '+k},redirect:'error'})
+   const r=await resp.json();$('feedback').textContent=r.message||r.detail
+ }catch{$('feedback').textContent='无法连接本机服务'}
+ finally{$('probe').disabled=false}
+}
+$('replay').onclick=()=>update('','replay')
+$('tripleAI').onclick=async()=>{
+ if(!sessionKey)return
+ if($('override').value||$('box').hidden){$('status').textContent='请上传真实照片并确认选区。';return}
+ if(!confirm('将当前整张图片（包括背景、人脸和可见文字）缩小后发送给阿里云百炼，最多调用 3 次 Qwen3-VL-Plus，按量收费。第三次会参考海报文字。不发送偏好输入。确认有权发送吗？'))return
+ $('tripleAI').disabled=$('fullAI').disabled=$('runAI').disabled=true
+ try{await update('','triple')}finally{$('tripleAI').disabled=$('fullAI').disabled=$('runAI').disabled=false}
+}
+$('fullAI').onclick=async()=>{
+ if(!sessionKey)return
+ if($('override').value||$('box').hidden){$('status').textContent='请上传真实照片并确认选区。';return}
+ if(!confirm('将当前整张图片（包括白框外区域、背景和可能的人脸）缩小后发送至阿里云百炼，调用一次 Qwen3-VL-Plus，可能收费。不发送偏好文字。确认有权发送吗？'))return
+ $('tripleAI').disabled=$('fullAI').disabled=$('runAI').disabled=true
+ try{await update('','full')}finally{$('tripleAI').disabled=$('fullAI').disabled=$('runAI').disabled=false}
+}
+$('runAI').onclick=async()=>{
+ const text=$('words').value.trim(), vision=$('visionAI').checked
+ if(!sessionKey)return
+ if(!vision&&!text){$('status').textContent='请输入偏好，或勾选分析选区。';return}
+ if(vision&&($('override').value||$('box').hidden)){$('status').textContent='请选择自动识别，并等待白框出现。';return}
+ if(vision&&!confirm('确认将当前白框内的裁剪图和输入文字发送至阿里云百炼？选区可能包含面部信息，本次调用可能收费。'))return
+ $('tripleAI').disabled=$('fullAI').disabled=$('runAI').disabled=true
+ try{await update(text,vision?'vision':'text')}finally{$('tripleAI').disabled=$('fullAI').disabled=$('runAI').disabled=false}
+}
+async function update(text='',cloud=''){
+ $('aiInfo').textContent=''
+ $('compareAI').hidden=true;$('compareAI').onclick=null
+ let seq=++ver;let f=new FormData();f.set('point',point)
+ if(upload)f.set('file',upload);else f.set('sample',sample)
+ f.set('texture',text?'':texture);f.set('strict',$('strict').checked);f.set('method',$('method').value);f.set('override',$('override').value);f.set('text',text)
+ $('status').textContent='正在定位与检索…';$('cards').innerHTML='';$('total').textContent='';$('bars').innerHTML='';$('mode').textContent=''
+ const opts={method:'POST',body:f,redirect:'error'}
+ if(cloud==='replay'){f.set('cloud','replay');$('status').textContent='正在复算历史记录…'}
+ else if(cloud){
+   f.set('cloud',cloud);f.set('consent',String(['vision','full','triple'].includes(cloud)));f.set('texture',texture)
+   opts.headers={Authorization:'Bearer '+sessionKey};$('status').textContent='千问分析中…'
+ }
+ try{let resp=await fetch('/api/recommend',opts);let r=await resp.json();if(seq!==ver)return;if(!resp.ok)throw Error(r.detail||'推理失败')
+ texture=r.texture;$('strict').checked=r.strict;mark();render(r)
+ if(cloud){
+   function showAI(r){
+   $('aiInfo').textContent=(r.cloud?(r.cloud==='text'?'Qwen-Plus':'Qwen3-VL-Plus')+' · ':'')+r.notes.join(' · ')
+   if(r.cloud){
+     let top=r.results[0]
+     if(top)$('aiInfo').textContent+='。首选 '+top.name+' 属于'+top.family+'，质地为'+top.texture+(top.facts.length?'，图谱标注匹配'+top.facts.join('、'):'')+'。'
+   }
+   const u=r.usage
+   if(u&&u.input!=null)$('aiInfo').textContent+=' 本次输入 '+u.input+' / 输出 '+u.output+' Token'+(u.estimate!=null?'，按标价约 ¥'+u.estimate.toFixed(6)+'（以账单为准）':'')
+   }
+   showAI(r)
+   if(r.alternate){
+     let useMix=false,b=$('compareAI')
+     const label=r.cloud==='full'?'对比整图前三软融合 · 不再调用':'对比 25% 千问融合 · 不再调用'
+     b.hidden=false;b.textContent=label
+     b.onclick=()=>{
+       useMix=!useMix
+       const view=useMix?{...r,...r.alternate,mode:r.mode+' · 千问融合'}:r
+       render(view);showAI(view)
+       b.textContent=useMix?'恢复本地色系排序':label
+     }
+   }
+ }
+ }
+ catch(e){if(seq===ver){$('status').textContent=e.message;$('box').hidden=true}}
+}
+$('file').onchange=e=>{if(e.target.files.length)choose('',e.target.files[0]);e.target.value=''}
+document.querySelector('.file').onkeydown=e=>{if(e.key==='Enter')$('file').click()}
+$('drop').ondragover=e=>e.preventDefault()
+$('drop').ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)choose('',e.dataTransfer.files[0])}
+$('query').onsubmit=e=>{e.preventDefault();update($('words').value.trim())}
+for(let id of ['override','method','strict'])$(id).onchange=()=>update()
+function showLab(on){$('home').hidden=on;$('lab').hidden=!on;$('homeTab').classList.toggle('on',!on);$('labTab').classList.toggle('on',on)}
+function table(){
+ const s=$('split').value
+ $('table').innerHTML=data.filter(r=>r.划分===s&&r.有偏好===$('pref').value).map(r=>`<tr class="${r.方法==='G'?'best':''}"><td>${names['ABCDEFGHI'.indexOf(r.方法)]}</td><td>${pct(r.hit)}</td><td>${pct(r.recall)}</td><td>${(+r.ndcg).toFixed(3)}</td><td>${(+r.candidates).toFixed(1)}</td></tr>`).join('')
+ let v=s==='品牌'?[[17.39,53.62],[18.84,63.77]]:[[18.36,53.14],[28.99,62.80]]
+ $('vision').innerHTML=v.map(([a,b],i)=>`<tr><td>${i?'ResNet18 定位与颜色回归':'整图颜色回归'}</td><td>${a}%</td><td>${b}%</td></tr>`).join('')
+}
+$('homeTab').onclick=()=>showLab(false);$('labTab').onclick=async()=>{data=await (await fetch('/api/results')).json();table();showLab(true)}
+$('split').onchange=table;$('pref').onchange=table;mark();choose(sample)
+</script></body></html>

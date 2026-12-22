@@ -1,0 +1,109 @@
+.venv/
+__pycache__/
+*.jpg
+*.jpeg
+*.mp4
+cache/
+*.pth
+*.env
+.env.*
+*.pem
+*.key
+*.log
+*.har
+*ratings.csv
+secrets.*
+独立评价*.csv
+评审一致性.csv
+
+*.png
+*.webp
+*.zip
+*.tmp
+*.pyc
+*.pyo
+*.pptx
+*.docx
+*.pdf
+本机素材/
+.test_deps/
+.media/
+deps/
+录制工作/
+.env
+.venv*/
+
+runtime-win/
+!windows-x64.zip
+
+
+# 仅限本课程指定的 69 张原图
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/MAC velvet teddy.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/NARS dolce vita.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/YSL方管13.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/兰蔻274.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/珂拉琪B605.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/花西子M408.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/迪奥520.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/酵色506.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/阿玛尼205.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/beanpaste/香奈儿62.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/caramel/DO5.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/caramel/EM03.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/caramel/M09.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/grapefruit/01西游珊瑚.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/grapefruit/02西柚冰茶.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/grapefruit/W3.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/milk_tea/02.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/milk_tea/543.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/milk_tea/J01.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/MAC mocha.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/NARS jane.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/NARS turkish delight.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/YSL方管23.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/兰蔻264.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/珂拉琪B705.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/纪梵希N05.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/花西子L501.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/迪奥772.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/nude/酵色561.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/MAC675.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/NARS morocco.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/YSL圆管12.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/YSL方管1966.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/珂拉琪O611.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/珂拉琪R608.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/花西子M214.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/迪奥080.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/酵色08.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/orange/阿玛尼405.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/MAC667.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/NARS afterglow.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/YSL小金条35.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/兰蔻888.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/珂拉琪R702.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/纪梵希N306.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/纪梵希N333.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/纪梵希N37.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/花西子 L103.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/plum/酵色520.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/MAC ruby woo.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/NARS dragon girl.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/YSL小金条21.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/兰蔻132.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/花西子M117.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/迪奥999.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/酵色103.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/阿玛尼400.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/阿玛尼415.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/pure_red/香奈儿58.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/MAC chili.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/MAC marrakesh.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/NARS mona.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/YSL小金条28.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/兰蔻196.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/完美日记H16.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/花西子C2517.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/迪奥620.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/迪奥740.jpg
+!/lipstick-kg/lipstick-kg/few_shot_cls/lip_fewshot/redbrown/酵色507.jpg
