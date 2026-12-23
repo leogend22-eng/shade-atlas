@@ -17,5 +17,5 @@ for code,p in paths.items():
         center=locate(ImageOps.exif_transpose(im).convert('RGB'))
     assert center==expected[code], (code,center,expected[code])
     count+=1
-if (root/'含原图请勿公开.txt').exists():assert count==69
+if (root/'课程图片说明.txt').exists():assert count==69
 print('Local inference checks:',count,'elapsed:',round(time.monotonic()-start,2))
