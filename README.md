@@ -1,5 +1,7 @@
 # 色迹 正式发布版
 
+[观看项目演示视频（45 秒，中文配音与字幕）](demo.mp4) · [直接下载视频](https://raw.githubusercontent.com/leogend22-eng/shade-atlas/main/demo.mp4)
+
 **Windows 10（1803 或更新）或 Windows 11，Intel 或 AMD 64 位电脑。** 无需安装 Python、PyTorch 或下载模型。本地功能不要求联网。实际界面以浏览器打开的本机网页为准。
 
 ## 三步启动

@@ -3,6 +3,7 @@ __pycache__/
 *.jpg
 *.jpeg
 *.mp4
+!/demo.mp4
 cache/
 *.pth
 *.env
